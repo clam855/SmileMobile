@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MobileSmile — Mobile Dentistry, Wherever You Are</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #0F6FDE;
+    --color-primary-dark: #0B55B3;
+    --color-primary-light: #E8F2FD;
+    --color-accent: #10B981;
+    --color-accent-dark: #059669;
+    --color-bg: #FAFCFE;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F1F5F9;
+    --color-text: #1E293B;
+    --color-text-muted: #64748B;
+    --color-border: #E2E8F0;
+    --color-danger: #EF4444;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'DM Sans', var(--font-sans);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-sm); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.35rem;
+    color: var(--color-primary); text-decoration: none;
+  }
+  .logo svg { width: 36px; height: 36px; }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--color-text-muted); font-size: 0.95rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--color-primary); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: var(--radius-sm);
+    font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { background: var(--color-primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn-outline { background: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
+  .btn-outline:hover { background: var(--color-primary-light); }
+  .btn-accent { background: var(--color-accent); color: #fff; }
+  .btn-accent:hover { background: var(--color-accent-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn-lg { padding: 14px 32px; font-size: 1.05rem; border-radius: var(--radius-md); }
+  .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--color-text); margin: 5px 0; transition: 0.3s; border-radius: 2px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 140px 24px 100px;
+    background: linear-gradient(135deg, var(--color-primary-light) 0%, #F0F7FF 40%, #ECFDF5 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 999px;
+    background: rgba(16,185,129,0.12); color: var(--color-accent-dark);
+    font-size: 0.85rem; font-weight: 600; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700; line-height: 1.15; max-width: 720px;
+    margin: 0 auto 20px;
+  }
+  .hero h1 span { color: var(--color-primary); }
+  .hero p {
+    font-size: 1.15rem; color: var(--color-text-muted); max-width: 560px;
+    margin: 0 auto 36px; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px; margin-top: 64px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong { display: block; font-size: 2rem; font-family: var(--font-display); color: var(--color-primary); }
+  .hero-stat span { font-size: 0.9rem; color: var(--color-text-muted); }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 96px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--color-primary); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-desc { color: var(--color-text-muted); font-size: 1.05rem; max-width: 560px; line-height: 1.7; }
+  .section-header { margin-bottom: 56px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-desc { margin: 0 auto; }
+
+  /* ─── FIND A DENTIST ─── */
+  .search-section { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+  .search-box {
+    max-width: 720px; margin: 0 auto 48px;
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .search-input-wrap {
+    flex: 1; min-width: 240px; position: relative;
+  }
+  .search-input-wrap svg {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 20px; height: 20px; color: var(--color-text-muted);
+  }
+  .search-input-wrap input {
+    width: 100%; padding: 14px 16px 14px 48px;
+    border: 2px solid var(--color-border); border-radius: var(--radius-md);
+    font-family: var(--font-sans); font-size: 1rem;
+    background: var(--color-surface); transition: border-color 0.2s;
+    outline: none;
+  }
+  .search-input-wrap input:focus { border-color: var(--color-primary); }
+  .search-select {
+    padding: 14px 16px; border: 2px solid var(--color-border); border-radius: var(--radius-md);
+    font-family: var(--font-sans); font-size: 1rem; background: var(--color-surface);
+    cursor: pointer; outline: none; min-width: 180px;
+  }
+  .search-select:focus { border-color: var(--color-primary); }
+  .dentist-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px;
+  }
+  .dentist-card {
+    background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 28px; transition: all 0.25s;
+    position: relative;
+  }
+  .dentist-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: transparent; }
+  .dentist-card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+  .dentist-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--color-primary-light); color: var(--color-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.2rem; flex-shrink: 0;
+    font-family: var(--font-display);
+  }
+  .dentist-info h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 2px; }
+  .dentist-info .specialty { font-size: 0.88rem; color: var(--color-text-muted); }
+  .dentist-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tag {
+    padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+    background: var(--color-surface-alt); color: var(--color-text-muted);
+  }
+  .tag.accepted { background: #ECFDF5; color: var(--color-accent-dark); }
+  .dentist-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .dentist-meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--color-text-muted); }
+  .dentist-meta-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .dentist-card-actions { display: flex; gap: 10px; }
+  .dentist-card-actions .btn { flex: 1; justify-content: center; font-size: 0.9rem; padding: 10px 16px; }
+  .availability-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .availability-dot.available { background: var(--color-accent); }
+  .availability-dot.limited { background: #F59E0B; }
+  .availability-dot.unavailable { background: var(--color-danger); }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section { background: var(--color-surface-alt); }
+  .how-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px;
+    position: relative;
+  }
+  .how-step {
+    text-align: center; padding: 32px 24px;
+    background: var(--color-surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border); position: relative;
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--color-primary); color: #fff;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+  .how-step h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+  .how-step p { font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6; }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+  }
+  .service-card {
+    padding: 32px; background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); transition: all 0.25s;
+  }
+  .service-card:hover { box-shadow: var(--shadow-md); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+  }
+  .service-icon.blue { background: var(--color-primary-light); }
+  .service-icon.green { background: #ECFDF5; }
+  .service-icon.amber { background: #FEF3C7; }
+  .service-icon.pink { background: #FDF2F8; }
+  .service-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+  .service-card p { font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6; }
+
+  /* ─── PROVIDER SIGNUP ─── */
+  .provider-section { background: var(--color-surface); border-top: 1px solid var(--color-border); }
+  .provider-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+  }
+  .provider-benefits { list-style: none; }
+  .provider-benefits li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 0; border-bottom: 1px solid var(--color-border);
+  }
+  .provider-benefits li:last-child { border-bottom: none; }
+  .benefit-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--color-primary-light); color: var(--color-primary);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .benefit-icon svg { width: 18px; height: 18px; }
+  .benefit-text strong { display: block; font-size: 1rem; margin-bottom: 2px; }
+  .benefit-text span { font-size: 0.9rem; color: var(--color-text-muted); }
+
+  /* ─── FORM ─── */
+  .signup-form {
+    background: var(--color-bg); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 36px;
+  }
+  .signup-form h3 {
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .signup-form .form-sub { color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 0.88rem; font-weight: 600;
+    margin-bottom: 6px; color: var(--color-text);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 14px;
+    border: 2px solid var(--color-border); border-radius: var(--radius-sm);
+    font-family: var(--font-sans); font-size: 0.95rem;
+    background: var(--color-surface); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--color-primary);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-checkbox { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+  .form-checkbox input[type="checkbox"] {
+    width: 18px; height: 18px; margin-top: 2px; accent-color: var(--color-primary);
+  }
+  .form-checkbox label { font-size: 0.88rem; color: var(--color-text-muted); cursor: pointer; }
+  .form-checkbox a { color: var(--color-primary); }
+  .form-success {
+    display: none; text-align: center; padding: 48px 24px;
+  }
+  .form-success.show { display: block; }
+  .form-success .check-circle {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #ECFDF5; color: var(--color-accent);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .form-success h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+  .form-success p { color: var(--color-text-muted); font-size: 1rem; }
+
+  /* ─── FAQ ─── */
+  .faq-section { background: var(--color-surface-alt); }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .faq-q {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0; background: none; border: none; cursor: pointer;
+    font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600;
+    color: var(--color-text); text-align: left;
+  }
+  .faq-q svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--color-text-muted); transition: transform 0.3s; }
+  .faq-item.open .faq-q svg { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 22px; }
+  .faq-a p { font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.7; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 96px 24px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #0B55B3 100%);
+    color: #fff; text-align: center;
+  }
+  .cta-section h2 {
+    font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700; margin-bottom: 16px;
+  }
+  .cta-section p { font-size: 1.1rem; opacity: 0.85; max-width: 500px; margin: 0 auto 32px; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--color-primary); }
+  .btn-white:hover { background: #f0f0f0; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 64px 24px 32px;
+    background: var(--color-text); color: rgba(255,255,255,0.7);
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand p { margin-top: 12px; font-size: 0.9rem; line-height: 1.7; }
+  .footer-col h4 { color: #fff; font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .footer-col a { display: block; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; padding: 4px 0; transition: color 0.2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 24px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.85rem;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.6); text-decoration: none; }
+  .footer-bottom a:hover { color: #fff; }
+
+  /* ─── NOTIFICATION ─── */
+  .notification {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: var(--color-text); color: #fff;
+    padding: 16px 24px; border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg); font-size: 0.95rem;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.3s ease;
+  }
+  .notification.show { transform: translateY(0); opacity: 1; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .provider-layout { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--color-surface); flex-direction: column;
+      padding: 24px; gap: 20px; border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md); display: none;
+    }
+    .nav-links.open { display: flex; }
+    .mobile-toggle { display: block; }
+    .hero { padding: 120px 24px 72px; }
+    .hero-stats { gap: 24px; }
+    .search-box { flex-direction: column; }
+    .search-select { min-width: 100%; }
+    .dentist-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 64px 24px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#0F6FDE" opacity="0.1"/><path d="M18 8c-3.3 0-6 2.7-6 6 0 1.8.8 3.4 2 4.5V28a2 2 0 002 2h4a2 2 0 002-2V18.5c1.2-1.1 2-2.7 2-4.5 0-3.3-2.7-6-6-6z" fill="#0F6FDE"/></svg>
+      MobileSmile
+    </a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#find">Find a Dentist</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#provider" class="btn btn-primary">Provider Sign Up</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🦷 Now serving 50+ communities</div>
+  <h1>Dental Care That <span>Comes to You</span></h1>
+  <p>Professional dental services delivered right to your door. No travel, no waiting rooms — just quality care at your home, office, or care facility.</p>
+  <div class="hero-actions">
+    <a href="#find" class="btn btn-primary btn-lg">Find a Mobile Dentist</a>
+    <a href="#provider" class="btn btn-outline btn-lg">Become a Provider</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>120+</strong><span>Providers</span></div>
+    <div class="hero-stat"><strong>50+</strong><span>Cities</span></div>
+    <div class="hero-stat"><strong>15,000+</strong><span>Patients Served</span></div>
+    <div class="hero-stat"><strong>4.9★</strong><span>Avg Rating</span></div>
+  </div>
+</section>
+
+<!-- FIND A DENTIST -->
+<section class="search-section" id="find">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="section-label">Find Care</div>
+      <h2 class="section-title">Mobile Dentists Near You</h2>
+      <p class="section-desc">Search by location or service type to find a licensed mobile dental provider in your area.</p>
+    </div>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchLocation" placeholder="Enter your city or ZIP code..." oninput="filterDentists()">
+      </div>
+      <select class="search-select" id="searchService" onchange="filterDentists()">
+        <option value="">All Services</option>
+        <option value="cleanings">Cleanings & Checkups</option>
+        <option value="fillings">Fillings & Restorations</option>
+        <option value="extractions">Extractions</option>
+        <option value="dentures">Dentures</option>
+        <option value="emergency">Emergency Care</option>
+        <option value="pediatric">Pediatric Dentistry</option>
+      </select>
+    </div>
+    <div class="dentist-grid" id="dentistGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Three Simple Steps</h2>
+      <p class="section-desc">Getting dental care at your doorstep is easier than you think.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step fade-up">
+        <div class="step-num">1</div>
+        <h3>Find a Provider</h3>
+        <p>Search our directory of licensed mobile dental professionals by location, service, or availability.</p>
+      </div>
+      <div class="how-step fade-up">
+        <div class="step-num">2</div>
+        <h3>Book Your Visit</h3>
+        <p>Contact your chosen provider to schedule a visit at a time and place that works for you.</p>
+      </div>
+      <div class="how-step fade-up">
+        <div class="step-num">3</div>
+        <h3>Get Treated</h3>
+        <p>A fully equipped mobile dental unit arrives at your location with everything needed for your appointment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">Comprehensive Dental Care</h2>
+      <p class="section-desc">Our mobile providers offer a full range of dental services, all delivered in the comfort of your location.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon blue">🪥</div>
+        <h3>Cleanings & Checkups</h3>
+        <p>Professional cleanings, exams, and preventive screenings to keep your smile healthy.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon green">🦷</div>
+        <h3>Fillings & Restorations</h3>
+        <p>Composite fillings, crowns, and bridges to repair and restore damaged teeth.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon amber">⚡</div>
+        <h3>Emergency Care</h3>
+        <p>Urgent dental care for toothaches, broken teeth, and other dental emergencies.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon pink">👶</div>
+        <h3>Pediatric Dentistry</h3>
+        <p>Gentle dental care designed specifically for children in a comfortable, familiar setting.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon blue">📋</div>
+        <h3>Extractions</h3>
+        <p>Safe, professional tooth extractions including wisdom teeth removal.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon green">😊</div>
+        <h3>Dentures & Implants</h3>
+        <p>Custom dentures, partials, and implant consultations delivered to your location.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVIDER SIGNUP -->
+<section class="provider-section" id="provider">
+  <div class="section-inner">
+    <div class="provider-layout">
+      <div>
+        <div class="section-label">For Providers</div>
+        <h2 class="section-title">Grow Your Practice with Mobile Dentistry</h2>
+        <p class="section-desc" style="margin-bottom: 32px;">Join our network of mobile dental professionals and reach patients who need care the most.</p>
+        <ul class="provider-benefits">
+          <li>
+            <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+            <div class="benefit-text"><strong>Reach More Patients</strong><span>Connect with patients in underserved communities, nursing homes, schools, and private residences.</span></div>
+          </li>
+          <li>
+            <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div class="benefit-text"><strong>Flexible Scheduling</strong><span>Set your own hours and availability. Work full-time or supplement your existing practice.</span></div>
+          </li>
+          <li>
+            <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="benefit-text"><strong>Verified & Trusted</strong><span>We verify all licenses and credentials so patients can book with confidence.</span></div>
+          </li>
+          <li>
+            <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div class="benefit-text"><strong>Zero Platform Fees</strong><span>We don't take a cut. List for free and manage your own appointments and billing.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="signup-form" id="signupForm">
+          <h3>Provider Registration</h3>
+          <p class="form-sub">Create your free listing in under 3 minutes.</p>
+          <form id="providerForm" onsubmit="handleSignup(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="licenseState">License State *</label>
+                <select id="licenseState" required>
+                  <option value="">Select...</option>
+                  <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+                  <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+                  <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+                  <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+                  <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+                  <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+                  <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+                  <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+                  <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+                  <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+                  <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+                  <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+                  <option>Wisconsin</option><option>Wyoming</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="licenseNumber">License Number *</label>
+                <input type="text" id="licenseNumber" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="city">Service Area (City/ZIP) *</label>
+              <input type="text" id="city" placeholder="e.g. Portland, OR or 97201" required>
+            </div>
+            <div class="form-group">
+              <label for="services">Services Offered *</label>
+              <select id="services" required>
+                <option value="">Select primary service...</option>
+                <option>Cleanings & Checkups</option>
+                <option>Fillings & Restorations</option>
+                <option>Extractions</option>
+                <option>Dentures</option>
+                <option>Emergency Care</option>
+                <option>Pediatric Dentistry</option>
+                <option>Full Range of Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="about">About Your Practice</label>
+              <textarea id="about" placeholder="Tell patients a bit about yourself and your mobile dental services..."></textarea>
+            </div>
+            <div class="form-checkbox">
+              <input type="checkbox" id="terms" required>
+              <label for="terms">I agree to the <a href="#">Terms of Service</a> and confirm my credentials are accurate.</label>
+            </div>
+            <button type="submit" class="btn btn-accent btn-lg" style="width:100%;justify-content:center;">Submit Registration</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="check-circle">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            </div>
+            <h3>Registration Submitted!</h3>
+            <p>We'll review your credentials and get back to you within 2 business days. Check your email for a confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Common Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is mobile dentistry?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Mobile dentistry brings professional dental care directly to patients outside of traditional office settings. This includes home visits, office visits, nursing home care, school-based programs, and more. Mobile dental units are fully equipped vehicles with the same technology found in a dental office.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Who can use mobile dentistry services?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Anyone! Mobile dentistry is especially valuable for elderly patients, individuals with disabilities, homebound patients, children in school programs, busy professionals, and anyone who has difficulty traveling to a traditional dental office.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do you accept insurance?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Insurance acceptance varies by provider. Each listing shows which insurance plans are accepted. Many providers accept Medicaid, Medicare, and major dental insurance. Contact the provider directly to confirm coverage before your visit.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is the equipment as good as a regular dental office?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Absolutely. Modern mobile dental units are equipped with digital X-rays, ultrasonic scalers, composite curing lights, and sterilization systems that meet the same standards as fixed dental offices. All providers are licensed and follow the same infection control protocols.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How much does a mobile dental visit cost?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Pricing varies by provider and service. Many providers charge rates comparable to traditional dental offices. Some may include a small convenience fee for travel. Contact the provider for a consultation and cost estimate — many offer free initial assessments.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I become a mobile dentistry provider?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Simply fill out the provider registration form above. You'll need a valid dental license, professional liability insurance, and a mobile dental unit or willingness to partner with one. We verify all credentials within 2 business days and there are no fees to list.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Get Started?</h2>
+  <p>Find a mobile dentist today or join our growing network of providers.</p>
+  <div class="cta-actions">
+    <a href="#find" class="btn btn-white btn-lg">Find a Dentist</a>
+    <a href="#provider" class="btn btn-ghost btn-lg">Become a Provider</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="color:#fff;margin-bottom:0;">
+          <svg viewBox="0 0 36 36" fill="none" width="32" height="32"><circle cx="18" cy="18" r="18" fill="rgba(255,255,255,0.15)"/><path d="M18 8c-3.3 0-6 2.7-6 6 0 1.8.8 3.4 2 4.5V28a2 2 0 002 2h4a2 2 0 002-2V18.5c1.2-1.1 2-2.7 2-4.5 0-3.3-2.7-6-6-6z" fill="#fff"/></svg>
+          MobileSmile
+        </a>
+        <p>Making dental care accessible by bringing it to where patients need it most.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Patients</h4>
+        <a href="#find">Find a Dentist</a>
+        <a href="#services">Services</a>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Providers</h4>
+        <a href="#provider">Sign Up</a>
+        <a href="#provider">Provider Benefits</a>
+        <a href="#">Resources</a>
+        <a href="#">Support</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MobileSmile. All rights reserved.</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"></div>
+
+<script>
+// ─── SAMPLE DENTIST DATA ───
+const dentists = [
+  {
+    name: "Dr. Sarah Chen", initials: "SC", specialty: "General & Mobile Dentistry",
+    location: "Portland, OR", distance: "2.4 mi", services: ["cleanings", "fillings", "emergency"],
+    tags: ["Accepts Medicaid", "Emergency Available"], insurance: ["Aetna", "Delta Dental", "Medicaid"],
+    availability: "available", availabilityText: "Available this week",
+    phone: "(503) 555-0142", bio: "15 years of experience in community and mobile dentistry."
+  },
+  {
+    name: "Dr. Marcus Williams", initials: "MW", specialty: "Pediatric Mobile Dentistry",
+    location: "Seattle, WA", distance: "5.1 mi", services: ["pediatric", "cleanings", "fillings"],
+    tags: ["Kid-Friendly", "School Programs"], insurance: ["Premera", "Regence", "Medicaid"],
+    availability: "available", availabilityText: "Available this week",
+    phone: "(206) 555-0198", bio: "Specializes in making dental visits fun and stress-free for kids."
+  },
+  {
+    name: "Dr. Amira Patel", initials: "AP", specialty: "Geriatric & Special Needs Dentistry",
+    location: "San Francisco, CA", distance: "1.2 mi", services: ["cleanings", "dentures", "extractions"],
+    tags: ["Nursing Home Care", "Homebound Patients"], insurance: ["Medicare", "Delta Dental"],
+    availability: "limited", availabilityText: "Limited availability",
+    phone: "(415) 555-0276", bio: "Dedicated to providing compassionate dental care to elderly and special needs patients."
+  },
+  {
+    name: "Dr. James O'Brien", initials: "JO", specialty: "Emergency & General Dentistry",
+    location: "Austin, TX", distance: "3.8 mi", services: ["emergency", "extractions", "fillings"],
+    tags: ["24/7 Emergency", "Same-Day Appointments"], insurance: ["Cigna", "MetLife", "United"],
+    availability: "available", availabilityText: "Available today",
+    phone: "(512) 555-0334", bio: "Board-certified with a focus on emergency dental care delivery."
+  },
+  {
+    name: "Dr. Lisa Nguyen", initials: "LN", specialty: "Cosmetic & General Dentistry",
+    location: "Denver, CO", distance: "7.0 mi", services: ["cleanings", "fillings", "dentures"],
+    tags: ["Cosmetic Dentistry", "Flexible Hours"], insurance: ["Delta Dental", "Guardian"],
+    availability: "available", availabilityText: "Available this week",
+    phone: "(303) 555-0421", bio: "Bringing cosmetic and preventive dentistry to patients across the Denver metro."
+  },
+  {
+    name: "Dr. Robert Kim", initials: "RK", specialty: "Full-Service Mobile Dentistry",
+    location: "Chicago, IL", distance: "4.5 mi", services: ["cleanings", "fillings", "extractions", "dentures", "emergency"],
+    tags: ["Full Service", "Accepts Most Insurance"], insurance: ["Blue Cross", "Aetna", "Medicaid", "Medicare"],
+    availability: "limited", availabilityText: "Book 1 week ahead",
+    phone: "(312) 555-0567", bio: "Complete mobile dental office serving the greater Chicago area."
+  }
+];
+
+// ─── RENDER DENTISTS ───
+function renderDentists(filtered) {
+  const grid = document.getElementById('dentistGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:64px 24px;color:var(--color-text-muted);"><p style="font-size:1.2rem;font-weight:600;margin-bottom:8px;">No providers found</p><p>Try adjusting your search or service filter.</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(d => `
+    <div class="dentist-card">
+      <div class="dentist-card-header">
+        <div class="dentist-avatar">${d.initials}</div>
+        <div class="dentist-info">
+          <h3>${d.name}</h3>
+          <div class="specialty">${d.specialty}</div>
+        </div>
+      </div>
+      <div class="dentist-tags">
+        ${d.tags.map(t => `<span class="tag ${t.toLowerCase().includes('accept') || t.toLowerCase().includes('kid') ? 'accepted' : ''}">${t}</span>`).join('')}
+      </div>
+      <div class="dentist-meta">
+        <div class="dentist-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${d.location} · ${d.distance}
+        </div>
+        <div class="dentist-meta-item">
+          <span class="availability-dot ${d.availability}"></span>
+          ${d.availabilityText}
+        </div>
+        <div class="dentist-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          ${d.insurance.join(', ')}
+        </div>
+      </div>
+      <div class="dentist-card-actions">
+        <a href="tel:${d.phone.replace(/[^0-9]/g, '')}" class="btn btn-primary">📞 Call</a>
+        <button class="btn btn-outline" onclick="showNotification('Booking request sent to ${d.name}!')">Book Visit</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── FILTER ───
+function filterDentists() {
+  const location = document.getElementById('searchLocation').value.toLowerCase();
+  const service = document.getElementById('searchService').value;
+  let filtered = dentists;
+  if (location) {
+    filtered = filtered.filter(d => d.location.toLowerCase().includes(location) || d.name.toLowerCase().includes(location));
+  }
+  if (service) {
+    filtered = filtered.filter(d => d.services.includes(service));
+  }
+  renderDentists(filtered);
+}
+
+// ─── FAQ TOGGLE ───
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+
+// ─── FORM SUBMIT ───
+function handleSignup(e) {
+  e.preventDefault();
+  const form = document.getElementById('providerForm');
+  const success = document.getElementById('formSuccess');
+  form.style.display = 'none';
+  success.classList.add('show');
+  showNotification('Registration submitted successfully!');
+}
+
+// ─── NOTIFICATION ───
+function showNotification(msg) {
+  const n = document.getElementById('notification');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3500);
+}
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ─── INIT ───
+renderDentists(dentists);
+</script>
+</body>
+</html>
